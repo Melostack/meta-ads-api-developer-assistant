@@ -1,0 +1,22 @@
+{
+  "name": "meta-ads-api-developer-assistant",
+  "version": "1.0.0",
+  "description": "Assistant for Meta Ads Graph API development and n8n automation integration.",
+  "author": "Matheus Melo",
+  "mcpServers": [],
+  "skills": [
+    {
+      "name": "meta-insight-builder",
+      "description": "Builds complex Meta Ads Graph API Insight queries.",
+      "path": "skills/insight-query-builder/SKILL.md"
+    },
+    {
+      "name": "meta-n8n-generator",
+      "description": "Generates n8n nodes for Meta Ads automation.",
+      "path": "skills/n8n-node-generator/SKILL.md"
+    }
+  ],
+  "contextFiles": [
+    "GEMINI.md"
+  ]
+}
