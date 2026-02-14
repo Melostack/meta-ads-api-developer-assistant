@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+saved_code/
+saved_csv/
+.gemini-extension-install.json
+ad_account_id.txt
