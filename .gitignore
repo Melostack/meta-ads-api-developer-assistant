@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+saved_code/
+saved_csv/
+.jules/
+*.egg-info/
+.DS_Store
