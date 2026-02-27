@@ -17,7 +17,8 @@ def get_campaigns(ad_account_id, access_token):
         'filtering': json.dumps([
             {'field': 'effective_status', 'operator': 'IN', 'value': ['ACTIVE', 'PAUSED']}
         ]),
-        'limit': 50
+        # OPTIMIZATION: Increased limit to 100 to reduce pagination overhead
+        'limit': 100
     }
     
     response = requests.get(url, params=params)
