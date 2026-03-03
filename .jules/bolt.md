@@ -1,0 +1,3 @@
+## 2024-05-18 - Optimize Graph API Network Requests
+**Learning:** Meta Graph API requests can incur significant TCP handshake overhead if repeated, and pagination defaults can cause unnecessary requests. Furthermore, direct requests without timeouts can hang indefinitely if the network drops.
+**Action:** Always accept a `requests.Session` object in functions interacting with the API for connection pooling, explicitly set higher `limit` parameters (e.g., 100) to minimize pagination, and enforce timeouts in `requests.get()` with robust `try/except` error handling for `requests.exceptions.RequestException`.
