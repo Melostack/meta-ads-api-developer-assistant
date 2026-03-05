@@ -1,0 +1,3 @@
+## 2024-05-24 - Meta Graph API Connection Pooling and Pagination
+**Learning:** The Meta Graph API requests are subject to overhead from TCP handshakes and frequent pagination. When fetching campaigns or other large datasets, relying on separate `requests.get()` calls significantly increases total response time due to repeated connection setup, while a low `limit` causes many more API calls than necessary.
+**Action:** Always accept an optional `session` argument (i.e. `requests.Session()`) in API functions to enable connection pooling. Additionally, explicitly set a high `limit` (e.g. 100) to minimize the number of API calls required to paginate through a list of resources.
