@@ -5,9 +5,11 @@ import json
 # Meta Ads API - Basic Campaign Fetch Example
 # This uses the direct Graph API via requests for maximum compatibility.
 
-def get_campaigns(ad_account_id, access_token):
+def get_campaigns(ad_account_id, access_token, session=None):
     """
     Fetches active campaigns for a given Ad Account.
+    ⚡ Performance: Uses optional connection pooling (session) and increased limit (100)
+    to reduce TCP handshake and pagination overhead.
     """
     url = f"https://graph.facebook.com/v19.0/{ad_account_id}/campaigns"
     
@@ -17,17 +19,23 @@ def get_campaigns(ad_account_id, access_token):
         'filtering': json.dumps([
             {'field': 'effective_status', 'operator': 'IN', 'value': ['ACTIVE', 'PAUSED']}
         ]),
-        'limit': 50
+        'limit': 100 # Increased limit to 100 to reduce pagination API calls
     }
     
-    response = requests.get(url, params=params)
-    
-    if response.status_code != 200:
-        print(f"Error: {response.status_code}")
-        print(response.text)
-        return None
+    try:
+        # Use session for connection pooling if provided, else single request
+        request_func = session.get if session else requests.get
+        response = request_func(url, params=params, timeout=10)
         
-    return response.json()
+        if response.status_code != 200:
+            print(f"Error: {response.status_code}")
+            print(response.text)
+            return None
+
+        return response.json()
+    except requests.exceptions.RequestException as e:
+        print(f"Network Request Error: {e}")
+        return None
 
 if __name__ == "__main__":
     # In a real scenario, these would be environment variables or arguments
