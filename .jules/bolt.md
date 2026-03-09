@@ -1,0 +1,3 @@
+## 2024-05-20 - Meta Graph API Connection Pooling Optimization
+**Learning:** Reusing connections through `requests.Session()` avoids the overhead of creating a new TCP connection and performing an SSL handshake for each Graph API request, which is especially beneficial when paginating through lots of records. Additionally, increasing `limit` to 100 for Graph API requests significantly reduces pagination overhead.
+**Action:** Always accept an optional `session` argument in Python API wrapper functions, conditionally use it if provided (`session.get(...) if session else requests.get(...)`), and explicitly set higher `limit` values (e.g., 100) when calling the Graph API.
