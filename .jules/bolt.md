@@ -1,0 +1,3 @@
+## 2024-05-24 - Connection Pooling for Paginated Meta Graph API Requests
+**Learning:** Single API requests to the Meta Graph API do not benefit significantly from connection pooling. However, when making paginated requests (using `paging.next`), connection pooling by passing a `requests.Session()` avoids the overhead of establishing a new TCP/TLS handshake for every page of results. Furthermore, increasing the `limit` (e.g., to 100) reduces the number of pagination requests needed.
+**Action:** When creating scripts that loop through Meta API results (like campaigns, ads, or insights), implement an optional `session` parameter and increase the `limit` to optimize network overhead and total request count.
