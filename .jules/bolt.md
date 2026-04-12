@@ -1,0 +1,3 @@
+## 2024-04-12 - Prevent binary blob commits
+**Learning:** Compiled python files (e.g. `__pycache__` and `.pyc`) should never be committed into version control as they create binary blobs and merge conflicts. The codebase initially lacked a `.gitignore` to prevent this.
+**Action:** Always ensure a `.gitignore` exists at the root, containing python bytecode ignores (e.g., `__pycache__/`, `*.py[cod]`, `*$py.class`) before creating PRs containing python code.
