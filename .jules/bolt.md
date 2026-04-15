@@ -1,0 +1,3 @@
+## 2024-04-15 - Preserving Original API Responses During Aggregation Optimization
+**Learning:** When retrofitting single-page API fetchers with pagination and connection pooling to aggregate lists, returning `{"data": []}` on an initial failure is a subtle breaking change if the original code returned `None`. Additionally, running tests can generate `__pycache__` artifacts which must not be committed.
+**Action:** When converting non-paginated code to paginated logic, explicitly simulate the original error behavior (e.g., return `None` if `all_campaigns` is empty and an exception occurs on the *first* request). Always ensure a `.gitignore` is present and tracked before adding files to git to prevent binary pollution.
