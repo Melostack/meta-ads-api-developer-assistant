@@ -1,0 +1,3 @@
+## 2025-01-20 - Retrofitting non-paginated requests for connection pooling
+**Learning:** Applying connection pooling (`requests.Session()`) and high payload limits (e.g., `limit=100`) to single, non-paginated API requests introduces unnecessary overhead. These optimizations should only be applied to scripts that actually perform multiple or paginated API calls.
+**Action:** Always ensure an API script handles pagination before applying connection pooling and high limit optimizations. Also, remember to maintain the original return shape (e.g. `{'data': results}`) when returning aggregated paginated lists to avoid breaking backwards compatibility.
