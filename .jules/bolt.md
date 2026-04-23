@@ -1,0 +1,3 @@
+## 2025-04-23 - Pagination Risk
+**Learning:** Adding full pagination to a single-page API fetcher alters its core behavior and can cause massive performance/memory regressions on large datasets (e.g., thousands of campaigns). Optimization should speed up the *existing* workflow, not change what the workflow does.
+**Action:** Do not retrofit full pagination into single-page functions unless specifically requested. Optimize the existing behavior without altering the data scope.
