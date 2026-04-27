@@ -1,0 +1,3 @@
+## 2024-04-27 - [Network Optimization in Python Scripts]
+**Learning:** [Applying connection pooling (`requests.Session()`) unconditionally inside simple single-page functions creates implicit unmanaged resource overhead, rather than speeding things up. Using `req_func = session.get if session else requests.get` is required to allow connection pooling across multiple script loops without leaking memory in simple one-off runs.]
+**Action:** [Next time I optimize Python network requests for this project, I will implement an optional `session` variable as opposed to replacing `requests.get()` inside the function outright.]
