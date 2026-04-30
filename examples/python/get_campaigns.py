@@ -5,29 +5,41 @@ import json
 # Meta Ads API - Basic Campaign Fetch Example
 # This uses the direct Graph API via requests for maximum compatibility.
 
-def get_campaigns(ad_account_id, access_token):
+# ⚡ Bolt: Pre-calculate JSON filter to avoid repeated serialization per function call
+_CAMPAIGN_FILTERS = json.dumps([
+    {'field': 'effective_status', 'operator': 'IN', 'value': ['ACTIVE', 'PAUSED']}
+])
+
+def get_campaigns(ad_account_id, access_token, session=None):
     """
     Fetches active campaigns for a given Ad Account.
+    Optionally accepts a requests.Session() for connection pooling if making repeated calls.
     """
     url = f"https://graph.facebook.com/v19.0/{ad_account_id}/campaigns"
     
     params = {
         'access_token': access_token,
         'fields': 'name,status,objective,effective_status',
-        'filtering': json.dumps([
-            {'field': 'effective_status', 'operator': 'IN', 'value': ['ACTIVE', 'PAUSED']}
-        ]),
+        'filtering': _CAMPAIGN_FILTERS,
         'limit': 50
     }
     
-    response = requests.get(url, params=params)
-    
-    if response.status_code != 200:
-        print(f"Error: {response.status_code}")
-        print(response.text)
-        return None
+    try:
+        # ⚡ Bolt: Added optional session support and 10s timeout
+        req_func = session.get if session else requests.get
+        response = req_func(url, params=params, timeout=10)
         
-    return response.json()
+        if response.status_code != 200:
+            print(f"Error: {response.status_code}")
+            print(response.text)
+            return None
+
+        return response.json()
+    except requests.exceptions.RequestException as e:
+        print(f"Request failed: {e}")
+        if getattr(e, 'response', None) is not None:
+            print(e.response.text)
+        return None
 
 if __name__ == "__main__":
     # In a real scenario, these would be environment variables or arguments
