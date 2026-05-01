@@ -1,0 +1,3 @@
+## 2026-05-01 - Avoid Over-Optimizing Single API Call Patterns
+**Learning:** Adding complex connection pooling (e.g. passing a `requests.Session()` object) to simple scripts that only make a single, non-paginated API call introduces unnecessary overhead. Micro-optimizations like moving static JSON outside of functions provide zero measurable latency improvement relative to the massive latency of an HTTP request.
+**Action:** Do not attempt connection pooling optimizations on functions unless they are actively called multiple times or run inside a pagination loop. Focus on valid optimizations like ensuring timeouts are set to prevent hanging and handling exceptions correctly to improve reliability.
