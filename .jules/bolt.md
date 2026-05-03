@@ -1,0 +1,3 @@
+## 2026-05-03 - Avoid Micro-Optimizations on Single Cold Paths
+**Learning:** Extracting `json.dumps()` into a global constant for a single, non-paginated API call is an unmeasurable micro-optimization that does not provide meaningful performance improvements. Furthermore, making out-of-scope changes like adding timeouts or refactoring error handling should be avoided when strictly focusing on performance optimization.
+**Action:** Always ensure performance optimizations have a measurable impact. Avoid refactoring out-of-scope logic such as timeouts or error handling during performance optimization tasks. Wait for an actual bottleneck (e.g. repeated API calls, tight loops) before attempting such optimization.
