@@ -5,7 +5,7 @@
         "url": "=https://graph.facebook.com/v19.0/{{ $node["Config"].json["ad_account_id"] }}/insights",
         "authentication": "genericCredentialType",
         "genericAuthType": "httpHeaderAuth",
-        "queryString": "fields=spend,impressions,clicks,ctr,cpc&date_preset=last_7d&level=campaign",
+        "queryString": "fields=spend,impressions,clicks,ctr,cpc&date_preset=last_7d&level=campaign&filtering=[{\"field\":\"spend\",\"operator\":\"GREATER_THAN\",\"value\":0}]",
         "options": {}
       },
       "name": "Meta Ads Insights",
